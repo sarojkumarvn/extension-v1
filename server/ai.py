@@ -6,10 +6,10 @@ from pydantic import BaseModel, Field
 
 from prompts import CONTEXT, ENHANCE
 
-load_dotenv()  # reads GOOGLE_API_KEY from .env
+load_dotenv()  
 
 llm = ChatGoogleGenerativeAI(
-    model=os.getenv("GEMINI_MODEL", "gemini-3.8-flash"),
+    model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash"),
     max_retries=3,
 )
 

@@ -19,3 +19,18 @@ async function acmUpdatePrompt(id, name, text) {
     prompts: prompts.map((p) => (p.id === id ? { ...p, name, text } : p)),
   });
 }
+async function acmGetContexts() {
+  const data = await chrome.storage.local.get({ contexts: [] });
+  return data.contexts;
+}
+
+async function acmSaveContext(title, text) {
+  const contexts = await acmGetContexts();
+  contexts.unshift({ id: crypto.randomUUID(), title, text, createdAt: Date.now() });
+  await chrome.storage.local.set({ contexts });
+}
+
+async function acmDeleteContext(id) {
+  const contexts = await acmGetContexts();
+  await chrome.storage.local.set({ contexts: contexts.filter((c) => c.id !== id) });
+}
