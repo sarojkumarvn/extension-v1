@@ -1,14 +1,16 @@
 import os
 
 from dotenv import load_dotenv
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
 
 from prompts import CONTEXT, ENHANCE
 
 load_dotenv()  
 
-llm = ChatGoogleGenerativeAI(
+llm = ChatOpenAI(
+    api_key=os.getenv('GEMINI_API_KEY'),
+    base_url='https://generativelanguage.googleapis.com/v1beta/openai/',
     model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash"),
     max_retries=3,
 )
