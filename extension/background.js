@@ -1,24 +1,29 @@
 const SERVER = "http://localhost:8000";
 
 async function callServer(path, body) {
-  const options = body
-    ? {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      }
-    : {};
-  const res = await fetch(SERVER + path, options);
-  if (!res.ok) throw new Error(`Server error ${res.status}`);
-  return res.json();
+  // Keeps the background script awake during long requests
+  const keepAlive = setInterval(() => chrome.runtime.getPlatformInfo(), 20000);
+  try {
+    const res = await fetch(SERVER + path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) {
+      throw new Error(typeof data.detail === "string" ? data.detail : data.error || "Server error");
+    }
+    return data;
+  } finally {
+    clearInterval(keepAlive);
+  }
 }
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  const paths = { health: "/health", context: "/context", enhance: "/enhance" };
-  if (!paths[message.type]) return;
+  if (message.type !== "context" && message.type !== "enhance") return;
 
-  callServer(paths[message.type], message.body)
+  callServer(`/${message.type}`, message.body)
     .then((data) => sendResponse({ ok: true, data }))
     .catch((error) => sendResponse({ ok: false, error: error.message }));
-  return true; // the reply comes later
+  return true;
 });

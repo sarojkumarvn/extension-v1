@@ -295,3 +295,6 @@
 }
 
 #acm-popup textarea.acm-input { resize: vertical; }
+#acm-popup .acm-toggle { display: flex; gap: 8px; margin-bottom: 10px; accent-color: var(--acm-accent); cursor: pointer; }
+#acm-popup .acm-status { margin: 8px 0; color: var(--acm-muted); font-size: 12px; }
+#acm-popup .acm-primary:disabled { opacity: 0.5; cursor: default; }
