@@ -3,7 +3,7 @@
   "name": "AI Chat Context Manager",
   "version": "0.1.0",
   "permissions": ["storage", "unlimitedStorage"],
-  "host_permissions": ["http://localhost/*"],
+  "host_permissions": ["https://extension-v1.onrender.com/*"],
   "background": { "service_worker": "background.js" },
   "content_scripts": [
     {

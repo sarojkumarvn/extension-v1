@@ -1,4 +1,5 @@
-const SERVER = "http://localhost:8000";
+const SERVER = "https://extension-v1.onrender.com";
+
 
 async function callServer(path, body) {
   // Keeps the background script awake during long requests
