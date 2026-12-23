@@ -11,7 +11,7 @@ load_dotenv()
 llm = ChatOpenAI(
     api_key=os.getenv('GEMINI_API_KEY'),
     base_url='https://generativelanguage.googleapis.com/v1beta/openai/',
-    model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash"),
+    model=os.getenv("GEMINI_MODEL"),
     max_retries=3,
 )
 
